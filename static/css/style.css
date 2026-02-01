@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    font-size: 3rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    letter-spacing: 5px;
+}
+
+.game-content {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 150px;
+}
+
+.score-panel, .level-panel, .lines-panel {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.score-panel h2, .level-panel h2, .lines-panel h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #4cc9f0;
+}
+
+.score-panel div, .level-panel div, .lines-panel div {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.game-board-container {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(20, 30px);
+    gap: 1px;
+    background: #000;
+    border: 2px solid #333;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background: #111;
+    border: 1px solid #222;
+}
+
+.cell.filled {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 180px;
+}
+
+.next-piece-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.next-piece-container h2 {
+    margin-bottom: 15px;
+    color: #4cc9f0;
+}
+
+.next-piece {
+    display: grid;
+    grid-template-columns: repeat(4, 20px);
+    grid-template-rows: repeat(4, 20px);
+    gap: 1px;
+    justify-content: center;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 2px;
+    margin: 0 auto;
+}
+
+.next-piece .cell {
+    width: 20px;
+    height: 20px;
+    background: #111;
+    border: 1px solid #222;
+}
+
+.controls {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.controls h2 {
+    margin-bottom: 10px;
+    color: #4cc9f0;
+    text-align: center;
+}
+
+.controls ul {
+    list-style: none;
+}
+
+.controls li {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.game-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-buttons button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #4cc9f0, #4361ee);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.game-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.game-buttons button:active {
+    transform: translateY(0);
+}
+
+.ghost-piece {
+    display: none;
+}
+
+.ghost-cell {
+    display: none;
+}
+
+.game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 3px solid #4cc9f0;
+    box-shadow: 
+        0 0 40px rgba(76, 201, 240, 0.7),
+        0 0 80px rgba(76, 201, 240, 0.4),
+        inset 0 0 30px rgba(76, 201, 240, 0.1);
+}
+
+.game-over-content h2 {
+    font-size: 2.5rem;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.game-over-content p {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #4cc9f0;
+}
+
+.game-over-content button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #4cc9f0, #4361ee);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.game-over-content button:hover {
+    transform: translateY(-3px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-header h1 {
+        font-size: 2rem;
+    }
+    
+    .game-board {
+        grid-template-columns: repeat(10, 25px);
+        grid-template-rows: repeat(20, 25px);
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .ghost-cell {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .next-piece {
+        grid-template-columns: repeat(4, 15px);
+        grid-template-rows: repeat(4, 15px);
+    }
+    
+    .next-piece .cell {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-board {
+        grid-template-columns: repeat(10, 20px);
+        grid-template-rows: repeat(20, 20px);
+    }
+    
+    .cell {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .ghost-cell {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .next-piece {
+        grid-template-columns: repeat(4, 12px);
+        grid-template-rows: repeat(4, 12px);
+    }
+    
+    .next-piece .cell {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.5rem;
+    }
+}
